@@ -153,6 +153,7 @@ async def get_current_user(authorization: Optional[str] = None, request: Request
         raise HTTPException(status_code=404, detail="User not found")
     
     user.pop("password_hash", None)
+    user.pop("_id", None)
     return user
 
 
