@@ -297,7 +297,7 @@ async def demo_login(response: Response):
 
 
 @api_router.get("/auth/session")
-async def get_session_data(x_session_id: str = Header(...), response: Response):
+async def get_session_data(response: Response, x_session_id: str = Header(...)):
     # Call Emergent auth service
     async with httpx.AsyncClient() as client:
         try:
