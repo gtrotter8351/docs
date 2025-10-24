@@ -139,7 +139,9 @@ async def get_current_user(authorization: Optional[str] = None, request: Request
     
     # Check expiration
     expires_at = session["expires_at"]
-    if not expires_at.tzinfo:
+    if isinstance(expires_at, str):
+        expires_at = datetime.fromisoformat(expires_at.replace('Z', '+00:00'))
+    elif not expires_at.tzinfo:
         expires_at = expires_at.replace(tzinfo=timezone.utc)
     if expires_at < datetime.now(timezone.utc):
         await db.user_sessions.delete_one({"session_token": session_token})
