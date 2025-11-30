@@ -104,6 +104,26 @@ class SendMoneyRequest(BaseModel):
     description: Optional[str] = None
 
 
+class GameState(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    user_id: str
+    coins: float = 0.0
+    total_clicks: int = 0
+    total_coins_earned: float = 0.0
+    click_value: float = 1.0
+    coins_per_second: float = 0.0
+    upgrades: dict = Field(default_factory=dict)
+    achievements: List[str] = Field(default_factory=list)
+    daily_streak: int = 0
+    last_daily_claim: Optional[datetime] = None
+    last_active: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+
+class UpgradeRequest(BaseModel):
+    upgrade_id: str
+
+
 # Helper functions
 def hash_password(password: str) -> str:
     return pwd_context.hash(password)
